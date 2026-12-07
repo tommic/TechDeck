@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!apache-techdeck.conf
+!public/
+!public/**
+!app/
+!app/**

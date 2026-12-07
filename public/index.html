@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechDeck · Sicherheitsmeldungen</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">▥</div><div><h1>TechDeck</h1><p>RSS-Reader für Sicherheitsmeldungen</p></div></div>
+  <div class="actions"><button id="settings">Feeds verwalten</button><button id="refresh" class="primary">Aktualisieren</button></div>
+</header>
+<section class="toolbar" aria-label="Ansicht">
+  <label class="sr" for="search">Meldungen durchsuchen</label><input id="search" type="search" placeholder="Titel, Stichwort oder CVE suchen">
+  <label class="toggle"><input id="unread" type="checkbox"> Nur ungelesene</label>
+  <output id="status" aria-live="polite"></output><output id="shared-status" aria-live="polite">Gemeinsamer Stand wird geladen…</output>
+</section>
+<nav id="jump" aria-label="Zu einer Spalte springen"></nav>
+<main id="deck" class="deck" aria-label="Meldungsspalten"></main>
+<div id="keyword-mount" hidden><details id="keyword-editor"><summary>Keywords bearbeiten</summary><div class="keyword-body"><p>Eine Zeile pro Begriff, optional mit Gewicht von 1 bis 10. In einer Meldung kannst du auch Text markieren und per Rechtsklick übernehmen. Wiederholungen zählen nicht. Ohne Produkt- und Sicherheitstreffer wird eine Meldung nicht priorisiert.</p>
+  <label for="terms-scope">Gilt für</label><select id="terms-scope" aria-label="Gilt für"></select><p class="hint" id="scope-hint"></p><label for="terms">Begriff : Gewicht</label><textarea id="terms" rows="5" spellcheck="false"></textarea>
+  <label for="threshold">Ab wie vielen Punkten hervorheben? <input id="threshold" type="number" min="2" max="40" step="1"></label>
+  <p class="hint">Beispiel: Linux (+1), zwei verschiedene CVEs (+4) und betroffene Version (+2) ergeben 7 Punkte. Ein einzelnes „Linux“ bleibt unmarkiert.</p>
+  <button id="save" class="primary">Filter speichern</button><output id="saved" aria-live="polite"></output></div></details></div>
+<dialog id="dialog" aria-labelledby="setting-title">
+<div class="dialog-top"><h2 id="setting-title">Feeds verwalten</h2><button id="close" aria-label="Einstellungen schließen">Schließen</button></div>
+<div class="settings-body">
+  <section><h3>Feed-Spalten</h3><div id="feeds"></div>
+  <form id="add"><label for="feed-name">Spaltenname</label><input id="feed-name" maxlength="40" required placeholder="z. B. Herstellerwarnungen">
+  <label for="feed-url">RSS- oder Atom-Adresse (HTTPS)</label><input id="feed-url" type="url" required placeholder="https://…"><button>Feed hinzufügen</button><output id="feed-message" aria-live="polite"></output></form>
+  <p class="hint">Eigene Feeds müssen Abrufe aus anderen Websites erlauben. Feeds, Keywords und Lesestand werden in dieser TechDeck-Instanz gespeichert.</p>
+  </section>
+</div></dialog>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="dialog-top"><span id="reader-source"></span><button id="reader-close" aria-label="Leseansicht schließen">Schließen</button></div>
+  <article class="reader-article" id="reader-article">
+    <h2 id="reader-title"></h2>
+    <p id="reader-help" class="hint">Text markieren und per Rechtsklick als Keyword übernehmen.</p>
+    <div id="reader-image"></div><div id="reader-body"></div>
+    <details id="word-analysis">
+      <summary>Wortanalyse &amp; Relevanz</summary>
+      <p class="hint">Gezählt werden Titel und der im Feed verfügbare Text. Häufigkeit allein erhöht die Relevanz nicht.</p>
+      <p id="analysis-score"></p><div id="analysis-reasons" class="reason"></div>
+      <div class="analysis-controls"><label>Wort suchen <input id="analysis-search" type="search" placeholder="z. B. Linux"></label><label class="toggle"><input id="analysis-hide" type="checkbox"> Füllwörter ausblenden</label></div>
+      <p id="analysis-total" class="hint"></p>
+      <div class="analysis-table"><table><thead><tr><th scope="col">Wort</th><th scope="col">Anzahl</th><th scope="col">Einordnung</th></tr></thead><tbody id="analysis-rows"></tbody></table></div>
+    </details>
+    <a id="reader-original" target="_blank" rel="noopener noreferrer">Originalartikel öffnen</a>
+  </article>
+</dialog>
+<div id="keyword-menu" hidden aria-label="Markierten Text als Keyword speichern">
+  <div id="keyword-label"></div>
+  <button data-scope="global">Als globales Keyword hinzufügen</button>
+  <button data-scope="source">Nur für diesen Feed hinzufügen</button>
+</div>
+<output id="keyword-toast" hidden aria-live="polite"></output>
+</body></html>
