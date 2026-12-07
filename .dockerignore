@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!apache-patchdeck.conf
+!public/
+!public/**
+!app/
+!app/**

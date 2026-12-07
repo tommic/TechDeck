@@ -1,0 +1,14 @@
+services:
+  patchdeck:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    env_file: .env
+    volumes:
+      - patchdeck-data:/var/lib/patchdeck
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  patchdeck-data:
