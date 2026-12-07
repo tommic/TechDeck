@@ -15,9 +15,9 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
 $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if ($path==='/healthz' && $method==='GET') reply('ok');
-$user=getenv('PATCHDECK_USER'); $password=getenv('PATCHDECK_PASSWORD');
+$user=getenv('TECHDECK_USER'); $password=getenv('TECHDECK_PASSWORD');
 if (!is_string($user)||$user===''||str_contains($user,':')||!is_string($password)||strlen($password)<16) {
- reply('Bitte PATCHDECK_USER und ein Passwort mit mindestens 16 Zeichen konfigurieren.','text/plain',503);
+ reply('Bitte TECHDECK_USER und ein Passwort mit mindestens 16 Zeichen konfigurieren.','text/plain',503);
 }
 $userOk=hash_equals($user,$_SERVER['PHP_AUTH_USER']??'');
 $passwordOk=hash_equals($password,$_SERVER['PHP_AUTH_PW']??'');
@@ -27,7 +27,7 @@ if (!$userOk||!$passwordOk) {
 }
 if ($path==='/api/state') {
  try {
-  $dir=getenv('PATCHDECK_DATA_DIR')?:'/var/lib/patchdeck';
+  $dir=getenv('TECHDECK_DATA_DIR')?:'/var/lib/techdeck';
   if ($method==='GET') jsonResponse(getState(connect($dir)));
   if ($method!=='PATCH') {header('Allow: GET, PATCH');reply('Methode nicht erlaubt.','text/plain',405);}
   if (strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json') jsonResponse(['error'=>'JSON erwartet.'],415);

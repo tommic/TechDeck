@@ -10,9 +10,9 @@ docker info --format '{{.ServerVersion}}' >/dev/null
 root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
 scratch="$(mktemp -d)"
 chmod 700 "$scratch"
-project="feeddeck-smoke-$(python3 -c 'import secrets; print(secrets.token_hex(6))')"
+project="techdeck-smoke-$(python3 -c 'import secrets; print(secrets.token_hex(6))')"
 password="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
-cp "$root/Dockerfile" "$root/compose.yaml" "$root/.dockerignore" "$root/apache-patchdeck.conf" "$scratch/"
+cp "$root/Dockerfile" "$root/compose.yaml" "$root/.dockerignore" "$root/apache-techdeck.conf" "$scratch/"
 cp -r "$root/public" "$root/app" "$scratch/"
 # Docker wählt einen freien Host-Port aus; das Produktionsprojekt bleibt unberührt.
 python3 - "$scratch/compose.yaml" <<'PY'
@@ -25,7 +25,7 @@ if s.count(old)!=1:
     raise SystemExit('Smoke-Test: Host-Port in compose.yaml nicht eindeutig')
 p.write_text(s.replace(old,'"127.0.0.1::80"'))
 PY
-(umask 077; printf 'PATCHDECK_USER=smoke\nPATCHDECK_PASSWORD=%s\n' "$password" > "$scratch/.env")
+(umask 077; printf 'TECHDECK_USER=smoke\nTECHDECK_PASSWORD=%s\n' "$password" > "$scratch/.env")
 cd "$scratch"
 dc(){ docker compose -p "$project" "$@"; }
 cleanup(){
@@ -39,7 +39,7 @@ cleanup(){
 trap cleanup EXIT
 wait_ready(){
   local endpoint
-  endpoint="$(dc port patchdeck 80)"
+  endpoint="$(dc port techdeck 80)"
   if [[ ! "$endpoint" =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
     echo "Unerwarteter Host-Port: $endpoint" >&2; return 1
   fi
@@ -69,7 +69,7 @@ grep -q '<rss' feed.xml
 patch '{"terms":"nginx: 4"}' >/dev/null
 patch '{"read":{"add":["https://example.test/one"]}}' >/dev/null
 get /api/state | verify_state
-dc up -d --force-recreate --no-deps patchdeck
+dc up -d --force-recreate --no-deps techdeck
 wait_ready
 get /api/state | verify_state
 echo 'Docker-Smoke-Test bestanden: Build, Start, Anmeldung, Live-Feed und SQLite nach Neuerstellung.'

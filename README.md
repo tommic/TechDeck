@@ -8,9 +8,9 @@ optional, nicht für den Betrieb.
 
 ## Start
 
-1. ZIP entpacken und im Ordner **patchdeck-php** ein Terminal öffnen.
-2. **.env.example** als **.env** speichern. **PATCHDECK_USER** und ein
-   zufälliges **PATCHDECK_PASSWORD** mit mindestens 16 Zeichen setzen.
+1. Das Repository klonen und im Projektordner ein Terminal öffnen.
+2. **.env.example** als **.env** speichern. **TECHDECK_USER** und ein
+   zufälliges **TECHDECK_PASSWORD** mit mindestens 16 Zeichen setzen.
    **.env** nicht einchecken.
 3. **docker compose up --build -d** ausführen.
 4. **http://localhost:8080** öffnen und mit den Werten aus **.env** anmelden.
@@ -31,14 +31,14 @@ es ist kein Mehrbenutzerdienst.
 
 Alle Geräte öffnen dieselbe HTTPS-Adresse und melden sich mit denselben
 Zugangsdaten an. Feeds, Keywords, Gewichtungen, die Schwelle und der Lesestand
-liegen zentral im benannten Volume **patchdeck-data**. Andere offene Browser
+liegen zentral im benannten Volume **techdeck-data**. Andere offene Browser
 lesen Änderungen bei Rückkehr zum Tab oder spätestens beim nächsten
 15-Sekunden-Abruf. Änderungen am selben Einstellungsfeld können sich bei
 gleichzeitiger Bearbeitung überschreiben. Es gibt keinen Offline-Modus:
 Wenn der Server nicht erreichbar ist, zeigt die App ungespeicherte Änderungen
 an und versucht es erneut, solange der Tab offen bleibt.
 
-Diese Version startet mit neuen Einstellungen. Browserdaten aus der alten
+Diese Version startet mit neuen Einstellungen. Wenn du bereits die PHP-Version aus der Übergabe verwendet hast, übernimm die Zugangsdaten in die neuen `TECHDECK_*`-Variablen und sichere die SQLite-Datei vor dem Umstieg. Um den vorhandenen Datenstand zu übernehmen, kopiere die gesicherte Datei bei gestopptem Container als `techdeck.sqlite3` in das neue Volume. Browserdaten aus der alten
 Node- oder gehosteten Version werden nicht automatisch importiert. Eigene Feeds
 werden aus dem Browser geladen und brauchen CORS. Die drei Startfeeds ruft
 der Server aus einer festen Liste ab. Vorschauen erscheinen nur, wenn der Feed

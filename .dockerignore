@@ -1,6 +1,6 @@
 *
 !Dockerfile
-!apache-patchdeck.conf
+!apache-techdeck.conf
 !public/
 !public/**
 !app/

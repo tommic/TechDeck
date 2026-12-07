@@ -20,7 +20,7 @@ function encode(mixed $v): string {
  return json_encode($v, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 function connect(string $dir): PDO {
- $db = new PDO('sqlite:'.$dir.'/patchdeck.sqlite3', null, null, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+ $db = new PDO('sqlite:'.$dir.'/techdeck.sqlite3', null, null, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
  $db->exec('PRAGMA busy_timeout=3500');
  $db->exec('CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)');
  return $db;
